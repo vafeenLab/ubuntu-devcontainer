@@ -1,13 +1,15 @@
 {
   "name": "Ubuntu Dev Container",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
-  "runArgs": ["--name", "${localWorkspaceFolderBasename}"],
+  "image": "ubuntu:24.04",
+  "runArgs": [
+    "--name",
+    "${localWorkspaceFolderBasename}"
+  ],
   "customizations": {
     "vscode": {
       "extensions": []
     }
   },
-  "remoteUser": "root"
+  "postCreateCommand": "export DEBIAN_FRONTEND=noninteractive && apt update && apt install -y --no-install-recommends ca-certificates curl git openssh-client nano procps sudo tzdata vim && rm -rf /var/lib/apt/lists/*",
+  "updateRemoteUserUID": true
 }
